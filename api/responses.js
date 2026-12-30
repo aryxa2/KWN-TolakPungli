@@ -37,6 +37,11 @@ async function readAll(){
  }while(cursor)
  return rows
 }
+// Identify only the ten original QC submissions, regardless of respondent name.
+function forDashboard(row){
+ if(!/^52bc15e2-0a61-48af-9087-3105e6e8080[0-8]$/.test(row.id)&&row.id!=='96808e04-f45e-418c-99b4-04c2528a2a8a')return row
+ return {...row,simulation:true,name:row.name.replace(/^[Dummy] /,''),answers:row.answers.map(a=>typeof a==='string'?a.replace(/^Simulasi dummy - /,''):a)}
+}
 export default async function handler(req,res){
  const send=(status,obj)=>{res.statusCode=status;res.end(JSON.stringify(obj))}
  res.setHeader('Content-Type','application/json; charset=utf-8')
@@ -45,7 +50,7 @@ export default async function handler(req,res){
   if(req.method==='GET'){
    const pass=process.env.ADMIN_PASSWORD
    if(!pass||!timingSafeEqual(key(req.headers.authorization||''),key('Bearer '+pass)))return send(401,{error:'Akses admin ditolak.'})
-   return send(200,(await readAll()).sort((a,b)=>b.time.localeCompare(a.time)))
+   return send(200,(await readAll()).map(forDashboard).sort((a,b)=>b.time.localeCompare(a.time)))
   }
   if(req.method!=='POST')return send(405,{})
   if(!req.headers['content-type']?.startsWith('application/json'))return send(415,{})
