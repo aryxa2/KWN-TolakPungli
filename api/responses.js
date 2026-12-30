@@ -40,7 +40,7 @@ async function readAll(){
 // Identify only the ten original QC submissions, regardless of respondent name.
 function forDashboard(row){
  if(!/^52bc15e2-0a61-48af-9087-3105e6e8080[0-8]$/.test(row.id)&&row.id!=='96808e04-f45e-418c-99b4-04c2528a2a8a')return row
- return {...row,simulation:true,name:row.name.replace(/^[Dummy] /,''),answers:row.answers.map(a=>typeof a==='string'?a.replace(/^Simulasi dummy - /,''):a)}
+ return {...row,simulation:true,name:row.name.replace('[Dummy] ',''),answers:row.answers.map(a=>typeof a==='string'?a.replace(/^Simulasi dummy - /,''):a)}
 }
 export default async function handler(req,res){
  const send=(status,obj)=>{res.statusCode=status;res.end(JSON.stringify(obj))}
