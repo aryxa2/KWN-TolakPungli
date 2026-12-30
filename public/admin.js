@@ -8,7 +8,7 @@ function append(root,tag,s){const node=document.createElement(tag);node.textCont
 function render(){
  const avg=f=>rows.length?(rows.reduce((a,r)=>a+f(r),0)/rows.length).toFixed(1):'–'
  $('stats').replaceChildren()
- for(const [s,v] of [['Respons',rows.length],['Skor rata-rata',avg(r=>r.score)+' / 3'],['Kejelasan',avg(r=>1+r.answers[3])+' / 5'],['Keyakinan',avg(r=>r.answers[4]+1)+' / 5'],['Izin kutip',rows.filter(r=>r.quote).length],['Memutar video',rows.filter(r=>r.video).length]]){
+ for(const [s,v] of [['Respons',rows.length],['Skor rata-rata',avg(r=>r.score)+' / 3'],['Kejelasan',avg(r=>1+r.answers[3])+' / 5'],['Keyakinan',avg(r=>r.answers[4]+1)+' / 5'],['Izin kutip',rows.filter(r=>r.quote).length],['Video mulai diputar',rows.filter(r=>r.video).length]]){
  let el=append($('stats'),'div',s);append(el,'b',v)
  }
  $('chart').replaceChildren()
@@ -44,7 +44,7 @@ $('refresh').onclick=load
 $('logout').onclick=()=>location.reload()
 $('find').oninput=show;$('filter').onchange=show
 $('export').onclick=()=>{
- let data=[['Nama','Waktu WIB','Skor /3','Izin kutip anonim','Memutar video',...items.map(i=>i[0])],...filtered().map(r=>[r.name,date(r),r.score,r.quote?'Ya':'Tidak',r.video?'Ya':'Tidak',...items.map((_,i)=>answer(r,i))])]
+ let data=[['Nama','Waktu WIB','Skor /3','Izin kutip anonim','Video mulai diputar',...items.map(i=>i[0])],...filtered().map(r=>[r.name,date(r),r.score,r.quote?'Ya':'Tidak',r.video?'Ya':'Tidak',...items.map((_,i)=>answer(r,i))])]
  const cell=v=>{let s=String(v);if(/^\s*[=\-+@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Respons-KWN.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
