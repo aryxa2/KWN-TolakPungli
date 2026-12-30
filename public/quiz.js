@@ -34,7 +34,7 @@ function question(){
  const buttons=form.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);alert.textContent='Menyimpan jawaban…'
  try{
  const r=await fetch('/api/responses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(30000)})
- const result=await r.json();if(!r.ok)throw Error(result.error||'Belum tersimpan.')
+ const result=await r.json();if(!r.ok){alert.textContent=result.error||'Jawaban belum tersimpan. Coba lagi.';buttons.forEach(b=>b.disabled=false);return}
  show('<small>8 JAWABAN TERSIMPAN</small><h2></h2><h1>'+result.score+' / 3</h1><p>Skor pemahamanmu. Lima tanggapan lainnya tidak dinilai.</p>'+result.correct.map((c,i)=>'<article><b>'+(data.answers[i]===c?'✓ Tepat':'Perlu ditinjau')+'</b><br>'+items[i][1][c]+'</article>').join('')+'<p>Penilaian kejelasanmu <b>'+(data.answers[3]+1)+'/5</b> · Keyakinanmu <b>'+(data.answers[4]+1)+'/5</b></p><a href="/">Selesai</a>')
  card.querySelector('h2').textContent='Terima kasih, '+data.name+'!'
  }catch(e){alert.textContent='Pengiriman belum terkonfirmasi. Coba kirim lagi tanpa memuat ulang halaman.';buttons.forEach(b=>b.disabled=false)}
